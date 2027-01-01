@@ -899,18 +899,33 @@
     });
 
     // Contact Enquiry Form handling (no alert(), inline confirmation)
-    const enquiryForm = document.getElementById('enquiry-form');
-    const formSuccess = document.getElementById('form-success');
-    if (enquiryForm && formSuccess) {
-      enquiryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        formSuccess.classList.remove('hidden');
-        enquiryForm.reset();
-        setTimeout(() => {
-          formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 100);
-      });
+    <form id="enquiryForm">
+  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+  <input type="hidden" name="subject" value="New SutraMetrics Discovery Call Enquiry">
+  <input type="hidden" name="from_name" value="SutraMetrics Website">
+  <!-- Honeypot spam trap -->
+  <input type="checkbox" name="botcheck" style="display:none;">
+  <!-- Your existing inputs: name, email, company, service, message -->
+  <button type="submit">Send Enquiry &amp; Request Discovery Call</button>
+</form>
+
+<script>
+  const form = document.getElementById("enquiryForm");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: new FormData(form)
+    });
+    const data = await res.json();
+    if (data.success) {
+      form.reset();
+      // Show your existing green confirmation banner here
+    } else {
+      // Show a fallback error message + direct email link
     }
-  </script>
+  });
+</script>
+</script>
 </body>
 </html>
