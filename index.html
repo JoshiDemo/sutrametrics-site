@@ -1,999 +1,281 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SutraMetrics | Clear Data. Connected Systems. Measurable Growth.</title>
-  <meta name="description" content="SutraMetrics is a two-founder B2B technology and digital solutions agency by Kunal & Vedashree. Power BI dashboards, Zoho CRM automation, custom web platforms, and problem-based SEO." />
-
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#0B1120',
-              900: '#0F172A',
-              800: '#1E293B',
-              700: '#334155',
-            },
-            saffron: {
-              400: '#FBBF24',
-              500: '#F59E0B',
-              600: '#D97706',
-            },
-            cyanx: {
-              400: '#22D3EE',
-              500: '#06B6D4',
-              600: '#0891B2',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Subtle Sanatan-inspired concentric chakra & radial mesh styling */
-    @keyframes spin-slow {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-    @keyframes spin-reverse-slow {
-      from { transform: translate(-50%, -50%) rotate(360deg); }
-      to { transform: translate(-50%, -50%) rotate(0deg); }
-    }
-    @keyframes float-gentle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(6px); }
-    }
-    .chakra-ring-1 {
-      animation: spin-slow 90s linear infinite;
-    }
-    .chakra-ring-2 {
-      animation: spin-reverse-slow 120s linear infinite;
-    }
-    .scroll-cue {
-      animation: float-gentle 2.2s ease-in-out infinite;
-    }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(11, 17, 32, 0.94));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-    .bar-hover {
-      transition: transform 0.25s ease, filter 0.25s ease;
-    }
-    .bar-hover:hover {
-      transform: translateY(-4px);
-      filter: brightness(1.12);
-    }
-    .tab-panel-fade {
-      animation: fadeSlide 0.28s ease-out;
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Custom scrollbar for dark aesthetic */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0B1120;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #F59E0B;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SutraMetrics | Clear Data. Connected Systems. Measurable Growth.</title>
+<meta name="description" content="SutraMetrics is a two-founder B2B technology and digital solutions agency by Kunal & Vedashree. Power BI dashboards, Zoho CRM automation, custom web platforms, and problem-based SEO.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:{950:'#0B1120',900:'#0F172A'},saffron:{400:'#FBBF24',500:'#F59E0B'},cyanx:{400:'#22D3EE',500:'#06B6D4'}},fontFamily:{sans:['Inter','sans-serif'],display:['Plus Jakarta Sans','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+@layer components{
+.wrap{@apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8}
+.sec{@apply py-20 border-t border-slate-800/70}
+.card{@apply rounded-2xl border border-slate-800 bg-navy-900/70 p-6}
+.box{@apply rounded-xl border border-slate-700/80 bg-navy-900/90 p-3}
+.eye{@apply text-xs font-semibold uppercase tracking-widest text-saffron-500}
+.h2{@apply mt-2 font-display text-3xl sm:text-4xl font-bold text-white}
+.btn{@apply inline-flex items-center justify-center rounded-xl bg-saffron-500 px-6 py-3 text-sm font-bold text-navy-950 hover:bg-saffron-400}
+.field{@apply mt-2 block w-full rounded-xl border border-slate-700 bg-navy-950 px-4 py-3 text-sm font-normal normal-case text-white}
+.lab{@apply block text-xs font-semibold uppercase tracking-wider text-slate-300}
+.tab{@apply rounded-lg px-2 py-2 text-xs sm:text-sm font-semibold text-slate-300 aria-selected:bg-saffron-500 aria-selected:text-navy-950}
+}
+</style>
+<style>
+html{scroll-padding-top:5rem}
+.ring{animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.animate-bounce{animation:none}}
+</style>
 </head>
-<body class="bg-navy-950 text-slate-200 font-sans antialiased selection:bg-saffron-500/30 selection:text-saffron-400 overflow-x-hidden">
+<body class="bg-navy-950 text-slate-200 font-sans antialiased">
 
-  <!-- =========================================================
-       1. STICKY NAVBAR
-       ========================================================= -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-navy-950/85 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <!-- Custom Inline SVG Logo + Wordmark -->
-      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 border border-slate-700/70 shadow-sm group-hover:border-saffron-500/60 transition-colors">
-          <!-- Minimalist peacock feather eye morphing into upward trend arrow inside a circle -->
-          <svg viewBox="0 0 48 48" class="h-7 w-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="24" cy="24" r="20" stroke="#06B6D4" stroke-opacity="0.35" stroke-width="1.8" />
-            <path d="M13 33C17 29 20 20 29 14" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" />
-            <!-- Peacock feather eye tear shape -->
-            <path d="M24 31C18.5 31 16 25.5 18.5 19.8C20.6 15 26 12.5 31.2 13.5C30.2 18.8 29.8 24.5 26.8 28.4C25.8 29.8 24.9 31 24 31Z" stroke="#F59E0B" stroke-width="2" fill="#0F172A" />
-            <ellipse cx="24.2" cy="22.8" rx="3.4" ry="4.4" transform="rotate(24 24.2 22.8)" fill="#06B6D4" />
-            <circle cx="24.6" cy="22.4" r="1.7" fill="#0B1120" />
-            <!-- Upward trend arrow morphing out -->
-            <path d="M28 16L36 10M36 10H30.5M36 10V15.5" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <span class="font-display text-xl font-bold tracking-tight">
-          <span class="text-white">Sutra</span><span class="text-saffron-500">Metrics</span>
-        </span>
-      </a>
+<header class="sticky top-0 z-50 border-b border-slate-800 bg-navy-950/90 backdrop-blur">
+  <div class="wrap flex items-center justify-between py-3.5">
+    <a href="#top" class="flex items-center gap-2.5 font-display text-xl font-bold text-white">
+      <svg viewBox="0 0 48 48" class="h-9 w-9" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" stroke="#06B6D4" stroke-opacity=".35" stroke-width="1.8"/>
+        <path d="M13 33C17 29 20 20 29 14" stroke="#06B6D4" stroke-width="2.4"/>
+        <path d="M24 31C18.5 31 16 25.5 18.5 19.8C20.6 15 26 12.5 31.2 13.5C30.2 18.8 29.8 24.5 26.8 28.4C25.8 29.8 24.9 31 24 31Z" stroke="#F59E0B" stroke-width="2" fill="#0F172A"/>
+        <ellipse cx="24.2" cy="22.8" rx="3.4" ry="4.4" fill="#06B6D4"/>
+        <path d="M28 16L36 10M36 10H30.5M36 10V15.5" stroke="#F59E0B" stroke-width="2.4"/>
+      </svg>
+      <span>Sutra<span class="text-saffron-500">Metrics</span></span>
+    </a>
+    <nav id="nav" class="hidden md:flex gap-8 text-sm text-slate-300"></nav>
+    <div class="flex gap-3">
+      <a href="#contact" class="btn !py-2 !hidden sm:!inline-flex">Book Discovery Call</a>
+      <button id="menuBtn" class="md:hidden rounded-lg border border-slate-700 px-3 py-2" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div id="menu" class="hidden md:hidden flex-col gap-3 border-t border-slate-800 p-4"></div>
+</header>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300" aria-label="Primary">
-        <a href="#services" class="hover:text-white transition-colors">Services</a>
-        <a href="#work" class="hover:text-white transition-colors">Work</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
-        <a href="#insights" class="hover:text-white transition-colors">Insights</a>
-      </nav>
+<main id="top">
+<section class="relative overflow-hidden py-16 lg:py-24">
+  <div class="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-saffron-500/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyanx-500/10 blur-3xl"></div>
+  <svg class="ring pointer-events-none absolute right-[-200px] top-0 h-[700px] w-[700px] opacity-[0.06]" viewBox="-300 -300 600 600" fill="none" stroke="#F59E0B" aria-hidden="true">
+    <circle r="280" stroke-dasharray="8 8"/><circle r="220"/><circle r="150"/>
+    <path d="M-280 0H280M0-280V280M-198-198L198 198M198-198L-198 198"/>
+  </svg>
 
-      <!-- Primary CTA + Mobile Toggle -->
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="hidden sm:inline-flex items-center justify-center rounded-lg bg-saffron-500 px-4 py-2 text-sm font-semibold text-navy-950 shadow-lg shadow-saffron-500/20 hover:bg-saffron-400 transition-all">
-          Book Discovery Call
-        </a>
-        <button id="mobile-menu-btn" type="button" class="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+  <div class="wrap relative grid items-center gap-12 lg:grid-cols-2">
+    <div class="space-y-6">
+      <p class="eye">Technology &amp; Digital Solutions Agency</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-tight text-white">Clear Data.<br>Connected Systems.<br><span class="underline decoration-saffron-500 decoration-4 underline-offset-8">Measurable Growth.</span></h1>
+      <p class="max-w-xl text-slate-300">We help growing businesses replace messy spreadsheets and disconnected tools with Power BI dashboards, Zoho CRM automation, and high-converting web platforms.</p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#contact" class="btn">Book a Free 20-Min Discovery Call</a>
+        <a href="#services" class="btn !bg-transparent !text-white border border-slate-600">Explore Services</a>
       </div>
+      <div id="pills" class="flex flex-wrap xl:flex-nowrap gap-2"></div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-navy-950/95 px-4 py-4 space-y-3">
-      <a href="#services" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">Services</a>
-      <a href="#work" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">Work</a>
-      <a href="#about" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">About</a>
-      <a href="#insights" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">Insights</a>
-      <a href="#contact" class="block rounded-lg bg-saffron-500 px-3 py-2.5 text-center text-sm font-semibold text-navy-950">Book Discovery Call</a>
+    <div class="rounded-2xl border border-slate-700/60 bg-navy-900/80 p-5 shadow-2xl backdrop-blur">
+      <div class="mb-5 grid grid-cols-3 gap-1.5 rounded-xl bg-navy-950 p-1.5" role="tablist">
+        <button class="tab" role="tab" aria-selected="true">BI Revenue</button>
+        <button class="tab" role="tab" aria-selected="false">Zoho Flow</button>
+        <button class="tab" role="tab" aria-selected="false">Web &amp; SEO</button>
+      </div>
+      <div class="panel space-y-4">
+        <p class="text-sm">Revenue overview · Last 90D<br><b class="font-display text-3xl text-white">₹48.0L</b> <span class="text-xs text-emerald-400">▲ 18% vs prior 90D</span></p>
+        <div id="bars" class="grid h-40 grid-cols-6 items-end gap-2"></div>
+        <p class="py-2 text-center text-xs font-semibold text-saffron-400">↓ Data flows into decisions</p>
+        <p class="eye">CRM pipeline</p>
+        <div id="pipe" class="grid grid-cols-3 gap-2"></div>
+      </div>
+      <div class="panel hidden space-y-4">
+        <p class="text-sm">Active automated workflows<br><b class="font-display text-3xl text-white">28 Live</b> <span class="text-xs text-cyanx-400">Lead routing &lt; 2 mins · 99.8% synced</span></p>
+        <div id="sync" class="space-y-2"></div>
+        <div id="zstats" class="grid grid-cols-3 gap-2"></div>
+      </div>
+      <div class="panel hidden space-y-4">
+        <p class="text-sm">Organic search &amp; site health<br><b class="font-display text-3xl text-white">3.4×</b> <span class="text-xs text-emerald-400">▲ Impressions growth · CWV 98/100</span></p>
+        <div id="ranks" class="space-y-2"></div>
+        <div id="wstats" class="grid grid-cols-3 gap-2"></div>
+      </div>
+      <p class="mt-5 border-t border-slate-800 pt-3 text-center text-xs text-slate-400">Sample data for illustration • Live demos available on discovery call</p>
     </div>
-  </header>
+  </div>
+  <a href="#services" class="relative mt-12 block animate-bounce text-center text-xs text-slate-400">Scroll<br>↓</a>
+</section>
 
-  <main id="top">
-    <!-- =========================================================
-         2. HERO SECTION
-         ========================================================= -->
-    <section class="relative overflow-hidden border-b border-slate-800/70 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
-      <!-- Subtle Sanatan-inspired concentric chakra/geometric background linework (~5% opacity) -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-saffron-500/10 blur-[120px]"></div>
-        <div class="absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-cyanx-500/10 blur-[130px]"></div>
-
-        <!-- Rotating Chakra Wireframe centered slightly right -->
-        <svg class="chakra-ring-1 absolute left-[55%] top-[50%] h-[780px] w-[780px] opacity-[0.055]" viewBox="0 0 600 600" fill="none">
-          <circle cx="300" cy="300" r="280" stroke="#F59E0B" stroke-width="1" stroke-dasharray="8 8" />
-          <circle cx="300" cy="300" r="230" stroke="#06B6D4" stroke-width="1" />
-          <circle cx="300" cy="300" r="180" stroke="#F59E0B" stroke-width="0.8" />
-          <circle cx="300" cy="300" r="120" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="4 6" />
-          <g stroke="#F59E0B" stroke-width="0.7">
-            <line x1="300" y1="20" x2="300" y2="580" />
-            <line x1="20" y1="300" x2="580" y2="300" />
-            <line x1="102" y1="102" x2="498" y2="498" />
-            <line x1="498" y1="102" x2="102" y2="498" />
-          </g>
-        </svg>
-        <svg class="chakra-ring-2 absolute left-[55%] top-[50%] h-[620px] w-[620px] opacity-[0.045]" viewBox="0 0 400 400" fill="none">
-          <rect x="70" y="70" width="260" height="260" stroke="#06B6D4" stroke-width="0.8" />
-          <rect x="70" y="70" width="260" height="260" transform="rotate(45 200 200)" stroke="#F59E0B" stroke-width="0.8" />
-        </svg>
-      </div>
-
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <!-- Left Column: Copy & CTAs -->
-          <div class="lg:col-span-6 space-y-6">
-            <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-saffron-500">
-              <span class="h-1.5 w-1.5 rounded-full bg-saffron-500"></span>
-              Technology &amp; Digital Solutions Agency
-            </p>
-
-            <h1 class="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-              Clear Data.<br />
-              Connected Systems.<br />
-              <span class="relative inline-block">
-                Measurable Growth.
-                <span class="absolute -bottom-1.5 left-0 h-1 w-full rounded-full bg-saffron-500"></span>
-              </span>
-            </h1>
-
-            <p class="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              We help growing businesses replace messy spreadsheets and disconnected tools with Power BI dashboards, Zoho CRM automation, and high-converting web platforms.
-            </p>
-
-            <!-- Side-by-side CTAs on desktop -->
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
-              <a href="#contact" class="inline-flex items-center justify-center rounded-xl bg-saffron-500 px-6 py-3.5 text-sm font-bold text-navy-950 shadow-lg shadow-saffron-500/20 hover:bg-saffron-400 transition-all">
-                Book a Free 20-Min Discovery Call
-              </a>
-              <a href="#services" class="inline-flex items-center justify-center rounded-xl border border-slate-600/90 bg-navy-900/60 px-6 py-3.5 text-sm font-semibold text-white hover:border-saffron-500/70 hover:text-saffron-400 transition-all">
-                Explore Services
-              </a>
-            </div>
-
-            <!-- Single-row compact trust pills on desktop -->
-            <div class="flex flex-wrap lg:flex-nowrap items-center gap-2 pt-3">
-              <span class="whitespace-nowrap rounded-full border border-slate-700/80 bg-navy-900/80 px-3 py-1.5 text-[11px] font-medium text-slate-200">
-                Direct Founder Delivery: Kunal &amp; Vedashree
-              </span>
-              <span class="whitespace-nowrap rounded-full border border-slate-700/80 bg-navy-900/80 px-2.5 py-1.5 text-[11px] font-medium text-cyanx-400">
-                Power BI
-              </span>
-              <span class="whitespace-nowrap rounded-full border border-slate-700/80 bg-navy-900/80 px-2.5 py-1.5 text-[11px] font-medium text-saffron-400">
-                Zoho CRM
-              </span>
-              <span class="whitespace-nowrap rounded-full border border-slate-700/80 bg-navy-900/80 px-2.5 py-1.5 text-[11px] font-medium text-slate-300">
-                Web &amp; SEO
-              </span>
-            </div>
-          </div>
-
-          <!-- Right Column: Interactive Glassmorphic Dashboard Card -->
-          <div class="lg:col-span-6 lg:pl-6">
-            <div class="glass-card rounded-2xl p-5 sm:p-6">
-              <!-- Switcher Tabs -->
-              <div class="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-700/70 bg-navy-950/90 p-1.5 mb-5" role="tablist" aria-label="Interactive showcase tabs">
-                <button type="button" data-tab="bi" class="hero-tab rounded-lg bg-saffron-500 px-3 py-2 text-xs sm:text-sm font-semibold text-navy-950 transition-all" role="tab" aria-selected="true">
-                  BI Revenue
-                </button>
-                <button type="button" data-tab="zoho" class="hero-tab rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all" role="tab" aria-selected="false">
-                  Zoho Flow
-                </button>
-                <button type="button" data-tab="web" class="hero-tab rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all" role="tab" aria-selected="false">
-                  Web &amp; SEO
-                </button>
-              </div>
-
-              <!-- TAB 1: BI Revenue (Default) -->
-              <div id="tab-bi" class="tab-panel tab-panel-fade space-y-5">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p class="text-sm font-semibold text-slate-200">Revenue overview</p>
-                    <div class="mt-1 flex flex-wrap items-baseline gap-2.5">
-                      <span class="font-display text-3xl font-extrabold text-white">₹48.0L</span>
-                      <span class="text-xs font-semibold text-emerald-400">▲ 18% vs prior 90D</span>
-                    </div>
-                  </div>
-                  <div class="flex flex-col items-end gap-1.5">
-                    <span class="rounded-full border border-slate-600/80 bg-navy-900 px-2.5 py-0.5 text-[11px] font-medium text-slate-200">Last 90D</span>
-                    <span class="rounded-full border border-slate-700 bg-navy-950 px-2.5 py-0.5 text-[11px] text-slate-400">Sample data</span>
-                  </div>
-                </div>
-
-                <!-- Bar Chart -->
-                <div class="relative pt-4 pb-1">
-                  <div class="grid grid-cols-6 items-end gap-2 sm:gap-3 h-40 border-b border-slate-700/80 px-1">
-                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span class="text-[10px] font-medium text-slate-400">6.0L</span>
-                      <div class="bar-hover w-full rounded-t-md bg-slate-600/80 h-[48%]"></div>
-                    </div>
-                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span class="text-[10px] font-medium text-slate-400">7.0L</span>
-                      <div class="bar-hover w-full rounded-t-md bg-slate-600/85 h-[56%]"></div>
-                    </div>
-                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span class="text-[10px] font-medium text-slate-400">6.8L</span>
-                      <div class="bar-hover w-full rounded-t-md bg-slate-600/80 h-[54%]"></div>
-                    </div>
-                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span class="text-[10px] font-medium text-slate-400">8.4L</span>
-                      <div class="bar-hover w-full rounded-t-md bg-slate-500/85 h-[68%]"></div>
-                    </div>
-                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span class="text-[10px] font-medium text-slate-400">9.1L</span>
-                      <div class="bar-hover w-full rounded-t-md bg-cyanx-500/80 h-[76%]"></div>
-                    </div>
-                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span class="text-[10px] font-bold text-saffron-400">10.7L</span>
-                      <div class="bar-hover w-full rounded-t-md bg-saffron-500 h-[92%] shadow-lg shadow-saffron-500/25"></div>
-                    </div>
-                  </div>
-                  <div class="mt-2 grid grid-cols-6 gap-2 text-center text-[10px] text-slate-400">
-                    <span>15 Oct</span><span>31 Oct</span><span>15 Nov</span><span>30 Nov</span><span>15 Dec</span><span class="text-saffron-400 font-medium">31 Dec</span>
-                  </div>
-                </div>
-
-                <!-- Glowing Dashed Connector -->
-                <div class="flex items-center justify-center gap-2.5 py-2">
-                  <svg class="h-6 w-4 text-saffron-400 drop-shadow-[0_0_6px_rgba(245,158,11,0.6)]" viewBox="0 0 16 24" fill="none">
-                    <path d="M8 1V19M8 19L3 14M8 19L13 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" />
-                  </svg>
-                  <span class="text-xs font-semibold tracking-wide text-saffron-400">Data flows into decisions</span>
-                </div>
-
-                <!-- CRM Pipeline Cards -->
-                <div>
-                  <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">CRM pipeline</p>
-                  <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                    <div class="rounded-xl border border-slate-700/80 bg-navy-900/90 p-3 hover:border-slate-500 transition-colors">
-                      <p class="text-xs text-slate-400">Lead</p>
-                      <p class="mt-1 font-display text-2xl font-bold text-white">42</p>
-                      <p class="mt-0.5 text-xs font-medium text-slate-300">₹36.0L</p>
-                    </div>
-                    <div class="rounded-xl border border-slate-700/80 bg-navy-900/90 p-3 hover:border-cyanx-500/60 transition-colors">
-                      <p class="text-xs text-slate-400">Proposal</p>
-                      <p class="mt-1 font-display text-2xl font-bold text-white">14</p>
-                      <p class="mt-0.5 text-xs font-medium text-cyanx-400">₹18.5L</p>
-                    </div>
-                    <div class="rounded-xl border border-saffron-500/70 bg-saffron-500/10 p-3 hover:-translate-y-0.5 transition-all">
-                      <p class="text-xs text-saffron-300">Won</p>
-                      <p class="mt-1 font-display text-2xl font-bold text-white">6</p>
-                      <p class="mt-0.5 text-xs font-semibold text-saffron-400">₹7.2L</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB 2: Zoho Flow -->
-              <div id="tab-zoho" class="tab-panel hidden tab-panel-fade space-y-5">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p class="text-sm font-semibold text-slate-200">Active automated workflows</p>
-                    <div class="mt-1 flex flex-wrap items-baseline gap-2.5">
-                      <span class="font-display text-3xl font-extrabold text-white">28 Live</span>
-                      <span class="text-xs font-semibold text-cyanx-400">● Lead routing &lt; 2 mins</span>
-                    </div>
-                  </div>
-                  <span class="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">99.8% Synced</span>
-                </div>
-
-                <!-- Integration Sync Status -->
-                <div class="space-y-2.5">
-                  <div class="flex items-center justify-between rounded-xl border border-slate-700/80 bg-navy-900/90 px-4 py-3">
-                    <div class="flex items-center gap-3">
-                      <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                      <span class="text-sm font-medium text-white">IndiaMART Lead Capture</span>
-                    </div>
-                    <span class="text-xs font-semibold text-emerald-400">Real-time</span>
-                  </div>
-                  <div class="flex items-center justify-between rounded-xl border border-slate-700/80 bg-navy-900/90 px-4 py-3">
-                    <div class="flex items-center gap-3">
-                      <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                      <span class="text-sm font-medium text-white">WhatsApp Business API</span>
-                    </div>
-                    <span class="text-xs font-semibold text-cyanx-400">Auto-reply ON</span>
-                  </div>
-                  <div class="flex items-center justify-between rounded-xl border border-slate-700/80 bg-navy-900/90 px-4 py-3">
-                    <div class="flex items-center gap-3">
-                      <span class="flex h-2.5 w-2.5 rounded-full bg-saffron-400"></span>
-                      <span class="text-sm font-medium text-white">Tally Prime ↔ Zoho Books</span>
-                    </div>
-                    <span class="text-xs font-semibold text-saffron-400">Hourly Sync</span>
-                  </div>
-                </div>
-
-                <!-- Workflow Stage Summary -->
-                <div class="grid grid-cols-3 gap-2.5">
-                  <div class="rounded-xl border border-slate-700/80 bg-navy-900/90 p-3">
-                    <p class="text-xs text-slate-400">De-duplicated</p>
-                    <p class="mt-1 font-display text-2xl font-bold text-white">100%</p>
-                  </div>
-                  <div class="rounded-xl border border-slate-700/80 bg-navy-900/90 p-3">
-                    <p class="text-xs text-slate-400">Avg. Response</p>
-                    <p class="mt-1 font-display text-2xl font-bold text-cyanx-400">90s</p>
-                  </div>
-                  <div class="rounded-xl border border-saffron-500/60 bg-saffron-500/10 p-3">
-                    <p class="text-xs text-saffron-300">Hours Saved</p>
-                    <p class="mt-1 font-display text-2xl font-bold text-white">34/mo</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB 3: Web & SEO -->
-              <div id="tab-web" class="tab-panel hidden tab-panel-fade space-y-5">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p class="text-sm font-semibold text-slate-200">Organic search &amp; site health</p>
-                    <div class="mt-1 flex flex-wrap items-baseline gap-2.5">
-                      <span class="font-display text-3xl font-extrabold text-white">3.4×</span>
-                      <span class="text-xs font-semibold text-emerald-400">▲ Impressions growth</span>
-                    </div>
-                  </div>
-                  <span class="rounded-full border border-cyanx-500/40 bg-cyanx-500/10 px-2.5 py-0.5 text-[11px] font-medium text-cyanx-400">CWV: 98/100</span>
-                </div>
-
-                <!-- Keyword Ranking Bars -->
-                <div class="space-y-3">
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-slate-300">Power BI dashboard consulting</span>
-                      <span class="font-semibold text-saffron-400">Top 3</span>
-                    </div>
-                    <div class="h-2 w-full rounded-full bg-navy-900 overflow-hidden">
-                      <div class="h-full w-[92%] rounded-full bg-saffron-500"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-slate-300">Zoho CRM implementation partner</span>
-                      <span class="font-semibold text-cyanx-400">Top 5</span>
-                    </div>
-                    <div class="h-2 w-full rounded-full bg-navy-900 overflow-hidden">
-                      <div class="h-full w-[80%] rounded-full bg-cyanx-500"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-xs mb-1">
-                      <span class="text-slate-300">Custom B2B web platforms</span>
-                      <span class="font-semibold text-emerald-400">Top 8</span>
-                    </div>
-                    <div class="h-2 w-full rounded-full bg-navy-900 overflow-hidden">
-                      <div class="h-full w-[68%] rounded-full bg-emerald-400"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Web Conversion KPIs -->
-                <div class="grid grid-cols-3 gap-2.5">
-                  <div class="rounded-xl border border-slate-700/80 bg-navy-900/90 p-3">
-                    <p class="text-xs text-slate-400">Core Vitals</p>
-                    <p class="mt-1 font-display text-2xl font-bold text-white">98</p>
-                  </div>
-                  <div class="rounded-xl border border-slate-700/80 bg-navy-900/90 p-3">
-                    <p class="text-xs text-slate-400">Load Time</p>
-                    <p class="mt-1 font-display text-2xl font-bold text-cyanx-400">0.8s</p>
-                  </div>
-                  <div class="rounded-xl border border-saffron-500/60 bg-saffron-500/10 p-3">
-                    <p class="text-xs text-saffron-300">Enquiry CVR</p>
-                    <p class="mt-1 font-display text-2xl font-bold text-white">4.6%</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Subtle Footer Note inside card -->
-              <p class="mt-5 border-t border-slate-800 pt-3 text-center text-[11px] text-slate-500">
-                Sample data for illustration • Live demos available on discovery call
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subtle Bottom-Center Scroll Cue -->
-        <div class="mt-12 flex justify-center">
-          <a href="#services" class="scroll-cue flex flex-col items-center gap-1 text-xs font-medium text-slate-400 hover:text-saffron-400 transition-colors">
-            <span>Scroll</span>
-            <span class="text-sm">↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         3. FOUR CORE SERVICE PILLARS (#services)
-         ========================================================= -->
-    <section id="services" class="py-20 sm:py-24 bg-navy-900/40">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-saffron-500">Core Capabilities</p>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Four Integrated Pillars Built for Growth
-          </h2>
-          <p class="mt-3 text-base text-slate-400">
-            Every engagement is architected directly by our founders so your data, CRM, website, and search visibility work as one connected system.
-          </p>
-        </div>
-
-        <!-- 2x2 Pillar Cards -->
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
-          <!-- Pillar 1: BI & Data Analytics -->
-          <div class="group rounded-2xl border border-slate-800 bg-navy-900/80 p-7 hover:border-cyanx-500/60 transition-all">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyanx-500/10 text-cyanx-400 border border-cyanx-500/20">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-                </svg>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-navy-950 px-3 py-1 text-xs font-medium text-cyanx-400">Lead: Vedashree</span>
-            </div>
-            <h3 class="mt-5 font-display text-xl font-bold text-white">Business Intelligence &amp; Data Analytics</h3>
-            <p class="mt-2 text-sm text-slate-400">Turn scattered spreadsheets into automated, executive-ready decision dashboards.</p>
-            <ul class="mt-5 space-y-2 text-sm text-slate-300">
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Power BI &amp; Tableau interactive dashboards</li>
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Sales, customer, financial, marketing, operational &amp; inventory analytics</li>
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Executive KPI scorecards &amp; custom reporting</li>
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Automated Tally / Zoho to Power BI data integration</li>
-            </ul>
-          </div>
-
-          <!-- Pillar 2: Website & Software Development -->
-          <div class="group rounded-2xl border border-slate-800 bg-navy-900/80 p-7 hover:border-saffron-500/60 transition-all">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-saffron-500/10 text-saffron-400 border border-saffron-500/20">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-                </svg>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-navy-950 px-3 py-1 text-xs font-medium text-saffron-400">Lead: Vedashree</span>
-            </div>
-            <h3 class="mt-5 font-display text-xl font-bold text-white">Website &amp; Software Development</h3>
-            <p class="mt-2 text-sm text-slate-400">Fast, conversion-focused web platforms engineered for reliability and scale.</p>
-            <ul class="mt-5 space-y-2 text-sm text-slate-300">
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Business websites &amp; high-converting landing pages</li>
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> E-commerce storefronts &amp; custom web applications</li>
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Speed optimization, domain, hosting &amp; deployment</li>
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Ongoing maintenance, support &amp; API integrations</li>
-            </ul>
-          </div>
-
-          <!-- Pillar 3: Zoho & Business Software Solutions -->
-          <div class="group rounded-2xl border border-slate-800 bg-navy-900/80 p-7 hover:border-saffron-500/60 transition-all">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-saffron-500/10 text-saffron-400 border border-saffron-500/20">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z" />
-                </svg>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-navy-950 px-3 py-1 text-xs font-medium text-saffron-400">Lead: Kunal</span>
-            </div>
-            <h3 class="mt-5 font-display text-xl font-bold text-white">Zoho &amp; Business Software Solutions</h3>
-            <p class="mt-2 text-sm text-slate-400">Eliminate dropped leads and manual follow-ups with structured CRM automation.</p>
-            <ul class="mt-5 space-y-2 text-sm text-slate-300">
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Zoho CRM implementation &amp; deep customization</li>
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Workflow automation (WhatsApp, IndiaMART, Tally integrations)</li>
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Safe data migration &amp; Zoho Analytics reporting</li>
-              <li class="flex items-start gap-2"><span class="text-saffron-400">▸</span> Team training, maintenance &amp; ongoing support</li>
-            </ul>
-          </div>
-
-          <!-- Pillar 4: Digital Marketing & SEO -->
-          <div class="group rounded-2xl border border-slate-800 bg-navy-900/80 p-7 hover:border-cyanx-500/60 transition-all">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyanx-500/10 text-cyanx-400 border border-cyanx-500/20">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
-                </svg>
-              </div>
-              <span class="rounded-full border border-slate-700 bg-navy-950 px-3 py-1 text-xs font-medium text-slate-300">Lead: Shared</span>
-            </div>
-            <h3 class="mt-5 font-display text-xl font-bold text-white">Digital Marketing &amp; SEO</h3>
-            <p class="mt-2 text-sm text-slate-400">Capture high-intent B2B buyers searching for exact solutions—without burning ad spend.</p>
-            <ul class="mt-5 space-y-2 text-sm text-slate-300">
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Organic search visibility &amp; content strategy</li>
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Service-based &amp; problem-based SEO targeting</li>
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> Technical SEO audits &amp; Core Web Vitals tuning</li>
-              <li class="flex items-start gap-2"><span class="text-cyanx-400">▸</span> B2B enquiry funnel &amp; conversion optimization</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Engagement Models Strip -->
-        <div class="mt-10 rounded-2xl border border-slate-800 bg-navy-950 p-6 sm:p-7">
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-saffron-500">Flexible Engagement Models</p>
-              <p class="mt-1 text-sm text-slate-400">Remote, On-site &amp; Hybrid support arrangements tailored to your stage.</p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <span class="rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white">Individual Projects</span>
-              <span class="rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white">Bundled Services</span>
-              <span class="rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white">Customized Solutions</span>
-              <span class="rounded-lg border border-saffron-500/40 bg-saffron-500/10 px-3.5 py-2 text-xs font-semibold text-saffron-400">Monthly Retainers</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         4. WORK / BUILD TEARDOWNS (#work)
-         ========================================================= -->
-    <section id="work" class="py-20 sm:py-24 border-t border-slate-800/70">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-cyanx-400">Build Teardowns &amp; Demos</p>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            How We Turn Bottlenecks Into Systems
-          </h2>
-          <p class="mt-3 text-base text-slate-400">
-            Representative architectures showing our Problem → Solution → Impact approach.
-          </p>
-        </div>
-
-        <div class="mt-12 grid gap-6 lg:grid-cols-3">
-          <!-- Card 1 -->
-          <article class="flex flex-col rounded-2xl border border-slate-800 bg-navy-900/70 p-6 hover:border-cyanx-500/50 transition-all">
-            <span class="w-fit rounded-full bg-cyanx-500/10 border border-cyanx-500/20 px-3 py-1 text-[11px] font-semibold text-cyanx-400">BI &amp; Analytics</span>
-            <h3 class="mt-4 font-display text-lg font-bold text-white">Retail &amp; E-Commerce Profit &amp; Inventory Power BI Dashboard</h3>
-            <div class="mt-4 space-y-3 text-sm flex-1">
-              <div><span class="font-semibold text-slate-200">Problem:</span> <span class="text-slate-400">Weekly Excel stock reconciliation took 12+ hours and hid low-margin SKUs.</span></div>
-              <div><span class="font-semibold text-slate-200">Solution:</span> <span class="text-slate-400">Automated Power BI dashboard uniting sales, returns, COGS, and reorder alerts.</span></div>
-              <div><span class="font-semibold text-emerald-400">Impact:</span> <span class="text-slate-300">Real-time margin visibility and 80% faster executive reporting.</span></div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="flex flex-col rounded-2xl border border-slate-800 bg-navy-900/70 p-6 hover:border-saffron-500/50 transition-all">
-            <span class="w-fit rounded-full bg-saffron-500/10 border border-saffron-500/20 px-3 py-1 text-[11px] font-semibold text-saffron-400">Zoho CRM</span>
-            <h3 class="mt-4 font-display text-lg font-bold text-white">Multi-Channel Lead Routing Flow in Zoho CRM</h3>
-            <div class="mt-4 space-y-3 text-sm flex-1">
-              <div><span class="font-semibold text-slate-200">Problem:</span> <span class="text-slate-400">Enquiries from IndiaMART &amp; WhatsApp sat uncontacted inside scattered inboxes.</span></div>
-              <div><span class="font-semibold text-slate-200">Solution:</span> <span class="text-slate-400">Automated capture, deduplication, territory assignment, and Tally invoice sync.</span></div>
-              <div><span class="font-semibold text-emerald-400">Impact:</span> <span class="text-slate-300">First-response time cut from hours to under 2 minutes.</span></div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="flex flex-col rounded-2xl border border-slate-800 bg-navy-900/70 p-6 hover:border-slate-500 transition-all">
-            <span class="w-fit rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-[11px] font-semibold text-slate-300">Web &amp; SEO</span>
-            <h3 class="mt-4 font-display text-lg font-bold text-white">High-Converting B2B Web Platform &amp; Technical SEO</h3>
-            <div class="mt-4 space-y-3 text-sm flex-1">
-              <div><span class="font-semibold text-slate-200">Problem:</span> <span class="text-slate-400">Outdated brochure website with slow mobile load and zero organic leads.</span></div>
-              <div><span class="font-semibold text-slate-200">Solution:</span> <span class="text-slate-400">Clean modern architecture, problem-based service pages, and CRM form integration.</span></div>
-              <div><span class="font-semibold text-emerald-400">Impact:</span> <span class="text-slate-300">Sub-1s load speed and qualified inbound enquiries directly in CRM.</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         5. ABOUT & FOUNDERS SECTION (#about)
-         ========================================================= -->
-    <section id="about" class="py-20 sm:py-24 bg-navy-900/40 border-t border-slate-800/70">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-saffron-500">Our Philosophy</p>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Why We Named It <span class="text-white">Sutra</span><span class="text-saffron-500">Metrics</span>
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-slate-300">
-            Rooted in Indian Sanatan wisdom, a <em class="text-saffron-400 not-italic font-medium">Sutra</em> is a concise thread of principle that brings clarity to complexity. Paired with <em class="text-cyanx-400 not-italic font-medium">Metrics</em>—measurable, modern execution—our mission is simple: replace digital chaos with clean systems you can trust.
-          </p>
-        </div>
-
-        <!-- Two-Founder Spotlight Cards -->
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
-          <!-- Kunal -->
-          <div class="rounded-2xl border border-slate-800 bg-navy-950 p-7">
-            <div class="flex items-center gap-4">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-saffron-500/15 border border-saffron-500/30 font-display text-xl font-bold text-saffron-400">
-                K
-              </div>
-              <div>
-                <h3 class="font-display text-xl font-bold text-white">Kunal</h3>
-                <p class="text-sm font-medium text-saffron-400">Co-Founder • Commercial &amp; Zoho Solutions</p>
-              </div>
-            </div>
-            <p class="mt-4 text-sm leading-relaxed text-slate-300">
-              Leads Zoho CRM &amp; business software implementations, business development, client relationships, proposals, pricing, and commercial agreements—ensuring every project translates directly into operational clarity and ROI.
-            </p>
-          </div>
-
-          <!-- Vedashree -->
-          <div class="rounded-2xl border border-slate-800 bg-navy-950 p-7">
-            <div class="flex items-center gap-4">
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyanx-500/15 border border-cyanx-500/30 font-display text-xl font-bold text-cyanx-400">
-                V
-              </div>
-              <div>
-                <h3 class="font-display text-xl font-bold text-white">Vedashree</h3>
-                <p class="text-sm font-medium text-cyanx-400">Co-Founder • Data, BI &amp; Engineering</p>
-              </div>
-            </div>
-            <p class="mt-4 text-sm leading-relaxed text-slate-300">
-              Leads Business Intelligence, Power BI/Tableau analytics, technical architecture, custom web &amp; software development, integrations, and technical delivery—building scalable foundations with zero handoff friction.
-            </p>
-          </div>
-        </div>
-
-        <p class="mt-8 rounded-xl border border-slate-800 bg-navy-900/70 px-5 py-4 text-sm text-slate-300">
-          <strong class="text-white">Direct Founder Access &amp; Future Direction:</strong> You never get handed off to junior account managers—both founders participate in discovery, planning, and cross-functional execution. As your data and CRM foundations mature, <span class="text-saffron-400 font-medium">AI &amp; intelligent business-process automation</span> are our upcoming expansion horizon.
-        </p>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         6. INSIGHTS / PROBLEM-BASED SEO (#insights)
-         ========================================================= -->
-    <section id="insights" class="py-20 sm:py-24 border-t border-slate-800/70">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-saffron-500">Insights &amp; Guides</p>
-          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Practical Playbooks for Growing Businesses
-          </h2>
-        </div>
-
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
-          <a href="#contact" class="group rounded-2xl border border-slate-800 bg-navy-900/60 p-6 hover:border-saffron-500/60 transition-all">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-saffron-400">Zoho CRM Guide</span>
-            <h3 class="mt-2.5 font-display text-lg font-bold text-white group-hover:text-saffron-400 transition-colors">
-              How to Automate IndiaMART &amp; WhatsApp Leads in Zoho CRM
-            </h3>
-            <p class="mt-2 text-sm text-slate-400">Stop losing hot enquiries to slow manual copying and duplicate spreadsheets.</p>
-            <span class="mt-4 inline-block text-xs font-semibold text-saffron-400">Request walkthrough →</span>
-          </a>
-
-          <a href="#contact" class="group rounded-2xl border border-slate-800 bg-navy-900/60 p-6 hover:border-cyanx-500/60 transition-all">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-cyanx-400">Power BI Guide</span>
-            <h3 class="mt-2.5 font-display text-lg font-bold text-white group-hover:text-cyanx-400 transition-colors">
-              How to Automate Excel Sales Reports in Power BI
-            </h3>
-            <p class="mt-2 text-sm text-slate-400">A step-by-step blueprint to move from weekly copy-paste sheets to live dashboards.</p>
-            <span class="mt-4 inline-block text-xs font-semibold text-cyanx-400">Request walkthrough →</span>
-          </a>
-
-          <a href="#contact" class="group rounded-2xl border border-slate-800 bg-navy-900/60 p-6 hover:border-slate-500 transition-all">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Web &amp; SEO Guide</span>
-            <h3 class="mt-2.5 font-display text-lg font-bold text-white group-hover:text-white transition-colors">
-              Why Your B2B Website Isn't Generating Enquiries (And How to Fix It)
-            </h3>
-            <p class="mt-2 text-sm text-slate-400">Fix messaging clarity, load speed, and high-intent search structure.</p>
-            <span class="mt-4 inline-block text-xs font-semibold text-slate-300">Request walkthrough →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         7. CONTACT & DISCOVERY CALL (#contact)
-         ========================================================= -->
-    <section id="contact" class="py-20 sm:py-24 bg-navy-900/50 border-t border-slate-800/70">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-12 lg:grid-cols-12 items-start">
-          <!-- Left Info -->
-          <div class="lg:col-span-5 space-y-6">
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-saffron-500">Start a Conversation</p>
-            <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Book a Free 20-Minute Discovery Call
-            </h2>
-            <p class="text-base text-slate-300 leading-relaxed">
-              Talk directly with <strong class="text-white">Kunal &amp; Vedashree</strong>. No hard sales pitch—just an honest review of your data, CRM, website, or SEO bottlenecks.
-            </p>
-
-            <div class="space-y-3 pt-2 text-sm text-slate-300">
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-950 border border-slate-700 text-saffron-400">✓</span>
-                <span>Remote, On-site &amp; Hybrid Delivery Support</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-950 border border-slate-700 text-cyanx-400">✓</span>
-                <span>Fixed Projects, Bundled Services &amp; Monthly Retainers</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 pt-4">
-              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-navy-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-saffron-500/60 hover:text-saffron-400 transition-colors">
-                LinkedIn ↗
-              </a>
-              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-navy-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyanx-500/60 hover:text-cyanx-400 transition-colors">
-                Instagram ↗
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Form -->
-          <div class="lg:col-span-7">
-            <form id="enquiry-form" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
-              <div class="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Full Name *</label>
-                  <input id="name" name="name" type="text" required placeholder="Your name" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-saffron-500 focus:outline-none" />
-                </div>
-                <div>
-                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Work Email *</label>
-                  <input id="email" name="email" type="email" required placeholder="you@company.com" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-saffron-500 focus:outline-none" />
-                </div>
-              </div>
-
-              <div class="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label for="company" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Company Name</label>
-                  <input id="company" name="company" type="text" placeholder="Your company" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-saffron-500 focus:outline-none" />
-                </div>
-                <div>
-                  <label for="service" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Service Interest *</label>
-                  <select id="service" name="service" required class="w-full rounded-xl border border-slate-700 bg-navy-950 px-4 py-3 text-sm text-white focus:border-saffron-500 focus:outline-none">
-                    <option value="">Select a service...</option>
-                    <option value="BI & Analytics">BI &amp; Data Analytics (Power BI / Tableau)</option>
-                    <option value="Zoho CRM">Zoho CRM &amp; Business Software</option>
-                    <option value="Web & Software Dev">Website &amp; Software Development</option>
-                    <option value="Digital Marketing & SEO">Digital Marketing &amp; SEO</option>
-                    <option value="Bundled Solutions">Bundled Solutions / Retainer</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="brief" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Project Brief *</label>
-                <textarea id="brief" name="brief" rows="4" required placeholder="Briefly share what you'd like to improve (e.g., automate Excel reports, set up Zoho CRM, rebuild website)..." class="w-full rounded-xl border border-slate-700 bg-navy-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-saffron-500 focus:outline-none"></textarea>
-              </div>
-
-              <button type="submit" class="w-full rounded-xl bg-saffron-500 px-6 py-3.5 text-sm font-bold text-navy-950 shadow-lg shadow-saffron-500/20 hover:bg-saffron-400 transition-all">
-                Send Enquiry &amp; Request Discovery Call
-              </button>
-
-              <div id="form-success" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-300">
-                Thank you! Your enquiry has been received. Kunal &amp; Vedashree will reach out shortly to confirm your 20-minute discovery call.
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- =========================================================
-       8. FOOTER
-       ========================================================= -->
-  <footer class="border-t border-slate-800 bg-navy-950 py-10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex flex-col items-center md:items-start gap-1.5">
-        <span class="font-display text-lg font-bold tracking-tight">
-          <span class="text-white">Sutra</span><span class="text-saffron-500">Metrics</span>
-        </span>
-        <p class="text-xs text-slate-400">Clear Data. Connected Systems. Measurable Growth.</p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-6 text-xs font-medium text-slate-400">
-        <a href="#services" class="hover:text-white transition-colors">Services</a>
-        <a href="#work" class="hover:text-white transition-colors">Work</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
-        <a href="#insights" class="hover:text-white transition-colors">Insights</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-      </div>
-
-      <p class="text-xs text-slate-500">© 2027 SutraMetrics. All rights reserved.</p>
+<section id="services" class="sec">
+  <div class="wrap">
+    <p class="eye">Core Capabilities</p>
+    <h2 class="h2">Four Integrated Pillars Built for Growth</h2>
+    <p class="mt-3 text-slate-400">Every engagement is architected directly by our founders so your data, CRM, website, and search visibility work as one connected system.</p>
+    <div id="pillars" class="mt-10 grid gap-6 md:grid-cols-2"></div>
+    <div class="card mt-8">
+      <p class="eye">Flexible Engagement Models</p>
+      <p class="mt-1 text-sm text-slate-400">Remote, On-site &amp; Hybrid support arrangements tailored to your stage.</p>
+      <p class="mt-3 text-sm font-semibold text-white">Individual Projects · Bundled Services · Customized Solutions · Monthly Retainers</p>
     </div>
-  </footer>
-
-  <!-- Interactive JavaScript -->
-  <script>
-    // Mobile menu toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const isOpen = !mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
-      });
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    // Hero Interactive Dashboard Tabs
-    const tabButtons = document.querySelectorAll('.hero-tab');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab');
-
-        tabButtons.forEach(b => {
-          const active = b === btn;
-          b.setAttribute('aria-selected', String(active));
-          if (active) {
-            b.classList.add('bg-saffron-500', 'text-navy-950');
-            b.classList.remove('text-slate-300', 'hover:text-white');
-          } else {
-            b.classList.remove('bg-saffron-500', 'text-navy-950');
-            b.classList.add('text-slate-300', 'hover:text-white');
-          }
-        });
-
-        tabPanels.forEach(panel => {
-          if (panel.id === `tab-${target}`) {
-            panel.classList.remove('hidden');
-          } else {
-            panel.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-  <!-- Contact Enquiry Form (Web3Forms -> projectsofjoshi@gmail.com) -->
-<form id="enquiryForm" class="space-y-4">
-  <input type="hidden" name="access_key" value="PASTE_YOUR_REAL_WEB3FORMS_KEY_HERE">
-  <input type="hidden" name="subject" value="New SutraMetrics Discovery Call Enquiry">
-  <input type="hidden" name="from_name" value="SutraMetrics Website">
-  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
-
-  <div>
-    <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">FULL NAME *</label>
-    <input id="fullName" name="name" type="text" placeholder="Your name" required
-      class="mt-1 w-full rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2.5 text-sm text-white">
   </div>
+</section>
 
-  <div>
-    <label for="workEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">WORK EMAIL *</label>
-    <input id="workEmail" name="email" type="email" placeholder="you@company.com" required
-      class="mt-1 w-full rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2.5 text-sm text-white">
+<section id="work" class="sec">
+  <div class="wrap">
+    <p class="eye">Build Teardowns &amp; Demos</p>
+    <h2 class="h2">How We Turn Bottlenecks Into Systems</h2>
+    <p class="mt-3 text-slate-400">Illustrative architectures showing our Problem → Solution → Impact approach. Impact figures are targets, not client results.</p>
+    <div id="cases" class="mt-10 grid gap-6 lg:grid-cols-3"></div>
   </div>
+</section>
 
-  <div>
-    <label for="companyName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">COMPANY NAME</label>
-    <input id="companyName" name="company" type="text" placeholder="Your company"
-      class="mt-1 w-full rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2.5 text-sm text-white">
+<section id="about" class="sec">
+  <div class="wrap">
+    <p class="eye">Our Philosophy</p>
+    <h2 class="h2">Why We Named It Sutra<span class="text-saffron-500">Metrics</span></h2>
+    <p class="mt-4 max-w-3xl text-slate-300">Rooted in Indian Sanatan wisdom, a <span class="text-saffron-400">Sutra</span> is a concise thread of principle that brings clarity to complexity. Paired with <span class="text-cyanx-400">Metrics</span>—measurable, modern execution—our mission is simple: replace digital chaos with clean systems you can trust.</p>
+    <div id="founders" class="mt-10 grid gap-6 md:grid-cols-2"></div>
+    <p class="card mt-8 text-sm"><b class="text-white">Direct Founder Access &amp; Future Direction:</b> You never get handed off to junior account managers—both founders participate in discovery, planning, and cross-functional execution. As your data and CRM foundations mature, <span class="text-saffron-400">AI &amp; intelligent business-process automation</span> are our upcoming expansion horizon.</p>
   </div>
+</section>
 
-  <div>
-    <label for="serviceInterest" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">SERVICE INTEREST *</label>
-    <select id="serviceInterest" name="service" required
-      class="mt-1 w-full rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2.5 text-sm text-white">
-      <option value="">Select a service...</option>
-      <option value="BI & Data Analytics">BI &amp; Data Analytics</option>
-      <option value="Zoho CRM & Software">Zoho CRM &amp; Software</option>
-      <option value="Web & Software Dev">Web &amp; Software Dev</option>
-      <option value="Digital Marketing & SEO">Digital Marketing &amp; SEO</option>
-    </select>
+<section id="insights" class="sec">
+  <div class="wrap">
+    <p class="eye">Insights &amp; Guides</p>
+    <h2 class="h2">Practical Playbooks for Growing Businesses</h2>
+    <div id="guides" class="mt-10 grid gap-6 md:grid-cols-3"></div>
   </div>
+</section>
 
-  <div>
-    <label for="projectBrief" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">PROJECT BRIEF *</label>
-    <textarea id="projectBrief" name="message" rows="4" required
-      class="mt-1 w-full rounded-lg border border-slate-700 bg-navy-900 px-3.5 py-2.5 text-sm text-white"></textarea>
+<section id="contact" class="sec">
+  <div class="wrap grid items-start gap-12 lg:grid-cols-2">
+    <div class="space-y-5">
+      <p class="eye">Start a Conversation</p>
+      <h2 class="h2">Book a Free 20-Minute Discovery Call</h2>
+      <p class="text-slate-300">Talk directly with <b class="text-white">Kunal &amp; Vedashree</b>. No hard sales pitch—just an honest review of your data, CRM, website, or SEO bottlenecks.</p>
+      <p class="text-sm">✓ Remote, On-site &amp; Hybrid Delivery Support<br>✓ Fixed Projects, Bundled Services &amp; Monthly Retainers</p>
+      <p class="flex gap-4 text-sm text-saffron-400">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+      </p>
+    </div>
+
+    <form id="enquiryForm" class="card space-y-4">
+      <input type="hidden" name="access_key" value="69d76e07-e541-422f-80ca-0559920cc501">
+      <input type="hidden" name="subject" value="New SutraMetrics Discovery Call Enquiry">
+      <input type="hidden" name="from_name" value="SutraMetrics Website">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <label class="lab">Full Name *<input class="field" name="name" required placeholder="Your name"></label>
+      <label class="lab">Work Email *<input class="field" name="email" type="email" required placeholder="you@company.com"></label>
+      <label class="lab">Company Name<input class="field" name="company" placeholder="Your company"></label>
+      <label class="lab">Service Interest *
+        <select class="field" name="service" required>
+          <option value="">Select a service...</option>
+          <option>BI &amp; Data Analytics</option>
+          <option>Zoho CRM &amp; Business Software</option>
+          <option>Website &amp; Software Development</option>
+          <option>Digital Marketing &amp; SEO</option>
+          <option>Bundled Solutions / Retainer</option>
+        </select>
+      </label>
+      <label class="lab">Project Brief *<textarea class="field" name="message" rows="4" required placeholder="What would you like to improve?"></textarea></label>
+      <button id="submitBtn" class="btn w-full disabled:opacity-60">Send Enquiry &amp; Request Discovery Call</button>
+      <p id="formStatus" role="status" class="text-sm"></p>
+      <p class="text-xs text-slate-400">Prefer email? <a class="text-saffron-400 underline" href="mailto:projectsofjoshi@gmail.com">projectsofjoshi@gmail.com</a></p>
+    </form>
   </div>
+</section>
+</main>
 
-  <button id="submitBtn" type="submit"
-    class="w-full rounded-xl bg-saffron-500 px-5 py-3 text-sm font-bold text-navy-950 hover:bg-saffron-400 disabled:opacity-60">
-    Send Enquiry &amp; Request Discovery Call
-  </button>
-
-  <div id="formStatus" role="status" aria-live="polite" class="text-sm text-emerald-400"></div>
-  <p class="text-xs text-slate-400">
-    Prefer direct email? Write to <a href="mailto:projectsofjoshi@gmail.com" class="underline text-saffron-400">projectsofjoshi@gmail.com</a>.
-  </p>
-</form>
+<footer class="border-t border-slate-800 py-10 text-center text-xs text-slate-400">
+  <p class="font-display text-lg font-bold text-white">Sutra<span class="text-saffron-500">Metrics</span></p>
+  <p>Clear Data. Connected Systems. Measurable Growth.</p>
+  <p class="mt-3">© 2027 SutraMetrics. All rights reserved.</p>
+</footer>
 
 <script>
-  (function () {
-    const form = document.getElementById("enquiryForm");
-    const statusEl = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
-    if (!form) return;
+const $ = id => document.getElementById(id);
+const fill = (id, list, fn) => $(id).innerHTML = list.map(fn).join('');
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      statusEl.className = "text-sm text-slate-300";
-      statusEl.textContent = "Sending enquiry...";
+const links = ['Services','Work','About','Insights','Contact'];
+fill('nav', links.slice(0,4), t => `<a href="#${t.toLowerCase()}" class="hover:text-white">${t}</a>`);
+fill('menu', links, t => `<a href="#${t.toLowerCase()}">${t}</a>`);
+fill('pills', ['Direct Founder Delivery: Kunal &amp; Vedashree','Power BI','Zoho CRM','Web &amp; SEO'],
+  t => `<span class="whitespace-nowrap rounded-full border border-slate-700 px-2.5 py-1.5 text-[11px]">${t}</span>`);
 
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: new FormData(form)
-        });
-        const data = await res.json();
+fill('bars', [[6,48,'15 Oct'],[7,56,'31 Oct'],[6.8,54,'15 Nov'],[8.4,67,'30 Nov'],[9.1,73,'15 Dec'],[10.7,86,'31 Dec']],
+  (b,i) => `<div class="flex h-full flex-col justify-end text-center text-[10px] text-slate-400"><span>${b[0].toFixed(1)}L</span><div class="rounded-t-md transition hover:-translate-y-1 ${i==5?'bg-saffron-500':'bg-slate-600'}" style="height:${b[1]*1.3}px"></div><span>${b[2]}</span></div>`);
 
-        if (data.success) {
-          form.reset();
-          statusEl.className = "text-sm text-emerald-400";
-          statusEl.textContent =
-            "Thank you! Your enquiry has been received. Kunal & Vedashree will reach out shortly to confirm your 20-minute discovery call.";
-        } else {
-          statusEl.className = "text-sm text-amber-400";
-          statusEl.innerHTML =
-            'Submission failed (' + (data.message || "check access key") + '). Please email <a class="underline" href="mailto:projectsofjoshi@gmail.com">projectsofjoshi@gmail.com</a>.';
-        }
-      } catch {
-        statusEl.className = "text-sm text-amber-400";
-        statusEl.innerHTML =
-          'Network error. Please email <a class="underline" href="mailto:projectsofjoshi@gmail.com">projectsofjoshi@gmail.com</a>.';
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  })();
+const stat = s => `<div class="box"><p class="text-xs text-slate-400">${s[0]}</p><p class="font-display text-2xl font-bold text-white">${s[1]}</p><p class="text-xs text-saffron-400">${s[2]||''}</p></div>`;
+fill('pipe', [['Lead',42,'₹36.0L'],['Proposal',14,'₹18.5L'],['Won',6,'₹7.2L']], stat);
+fill('zstats', [['De-duplicated','100%'],['Avg. Response','90s'],['Hours Saved','34/mo']], stat);
+fill('wstats', [['Core Vitals','98'],['Load Time','0.8s'],['Enquiry CVR','4.6%']], stat);
+fill('sync', [['IndiaMART Lead Capture','Real-time'],['WhatsApp Business API','Auto-reply ON'],['Tally Prime ↔ Zoho Books','Hourly Sync']],
+  s => `<div class="box flex justify-between gap-2 text-sm"><span>${s[0]}</span><span class="text-emerald-400">${s[1]}</span></div>`);
+fill('ranks', [['Power BI dashboard consulting','Top 3',92],['Zoho CRM implementation partner','Top 5',80],['Custom B2B web platforms','Top 8',68]],
+  r => `<div class="text-xs"><div class="flex justify-between"><span>${r[0]}</span><b class="text-saffron-400">${r[1]}</b></div><div class="mt-1 h-2 rounded-full bg-navy-950"><div class="h-2 rounded-full bg-saffron-500" style="width:${r[2]}%"></div></div></div>`);
+
+fill('pillars', [
+  ['Business Intelligence &amp; Data Analytics','Vedashree','Turn scattered spreadsheets into automated, executive-ready decision dashboards.',['Power BI &amp; Tableau interactive dashboards','Sales, customer, financial, marketing, operational &amp; inventory analytics','Executive KPI scorecards &amp; custom reporting','Automated Tally / Zoho to Power BI data integration']],
+  ['Website &amp; Software Development','Vedashree','Fast, conversion-focused web platforms engineered for reliability and scale.',['Business websites &amp; high-converting landing pages','E-commerce storefronts &amp; custom web applications','Speed optimization, domain, hosting &amp; deployment','Ongoing maintenance, support &amp; API integrations']],
+  ['Zoho &amp; Business Software Solutions','Kunal','Eliminate dropped leads and manual follow-ups with structured CRM automation.',['Zoho CRM implementation &amp; deep customization','Workflow automation (WhatsApp, IndiaMART, Tally integrations)','Safe data migration &amp; Zoho Analytics reporting','Team training, maintenance &amp; ongoing support']],
+  ['Digital Marketing &amp; SEO','Shared','Capture high-intent B2B buyers searching for exact solutions—without burning ad spend.',['Organic search visibility &amp; content strategy','Service-based &amp; problem-based SEO targeting','Technical SEO audits &amp; Core Web Vitals tuning','B2B enquiry funnel &amp; conversion optimization']]
+], p => `<div class="card"><p class="text-xs text-cyanx-400">Lead: ${p[1]}</p><h3 class="mt-2 font-display text-xl font-bold text-white">${p[0]}</h3><p class="mt-2 text-sm text-slate-400">${p[2]}</p><ul class="mt-4 space-y-2 text-sm">${p[3].map(x=>`<li>▸ ${x}</li>`).join('')}</ul></div>`);
+
+fill('cases', [
+  ['BI &amp; Analytics','Retail &amp; E-Commerce Profit &amp; Inventory Power BI Dashboard','Weekly Excel stock reconciliation took 12+ hours and hid low-margin SKUs.','Automated Power BI dashboard uniting sales, returns, COGS, and reorder alerts.','Real-time margin visibility and 80% faster executive reporting.'],
+  ['Zoho CRM','Multi-Channel Lead Routing Flow in Zoho CRM','Enquiries from IndiaMART &amp; WhatsApp sat uncontacted inside scattered inboxes.','Automated capture, deduplication, territory assignment, and Tally invoice sync.','First-response time cut from hours to under 2 minutes.'],
+  ['Web &amp; SEO','High-Converting B2B Web Platform &amp; Technical SEO','Outdated brochure website with slow mobile load and zero organic leads.','Clean modern architecture, problem-based service pages, and CRM form integration.','Sub-1s load speed and qualified inbound enquiries directly in CRM.']
+], c => `<article class="card space-y-3 text-sm"><p class="text-xs text-saffron-400">${c[0]}</p><h3 class="font-display text-lg font-bold text-white">${c[1]}</h3><p><b>Problem:</b> ${c[2]}</p><p><b>Solution:</b> ${c[3]}</p><p><b class="text-emerald-400">Target impact:</b> ${c[4]}</p></article>`);
+
+fill('founders', [
+  ['Kunal','Commercial &amp; Zoho Solutions','Leads Zoho CRM &amp; business software implementations, business development, client relationships, proposals, pricing, and commercial agreements—ensuring every project translates directly into operational clarity and ROI.'],
+  ['Vedashree','Data, BI &amp; Engineering','Leads Business Intelligence, Power BI/Tableau analytics, technical architecture, custom web &amp; software development, integrations, and technical delivery—building scalable foundations with zero handoff friction.']
+], f => `<div class="card"><h3 class="font-display text-xl font-bold text-white">${f[0]}</h3><p class="text-sm text-saffron-400">Co-Founder • ${f[1]}</p><p class="mt-3 text-sm">${f[2]}</p></div>`);
+
+fill('guides', [
+  ['Zoho CRM Guide','How to Automate IndiaMART &amp; WhatsApp Leads in Zoho CRM','Stop losing hot enquiries to slow manual copying and duplicate spreadsheets.'],
+  ['Power BI Guide','How to Automate Excel Sales Reports in Power BI','A step-by-step blueprint to move from weekly copy-paste sheets to live dashboards.'],
+  ['Web &amp; SEO Guide',"Why Your B2B Website Isn't Generating Enquiries (And How to Fix It)",'Fix messaging clarity, load speed, and high-intent search structure.']
+], g => `<a href="#contact" class="card block hover:border-saffron-500"><p class="text-xs text-saffron-400">${g[0]}</p><h3 class="mt-2 font-display text-lg font-bold text-white">${g[1]}</h3><p class="mt-2 text-sm text-slate-400">${g[2]}</p><p class="mt-3 text-xs text-saffron-400">Request walkthrough →</p></a>`);
+
+// Mobile menu
+function setMenu(open) {
+  $('menu').classList.toggle('hidden', !open);
+  $('menu').classList.toggle('flex', open);
+  $('menuBtn').setAttribute('aria-expanded', open);
+}
+$('menuBtn').onclick = () => setMenu($('menu').classList.contains('hidden'));
+$('menu').onclick = e => { if (e.target.closest('a')) setMenu(false); };
+
+// Dashboard tabs
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+tabs.forEach((tab, i) => tab.onclick = () => {
+  tabs.forEach((t, j) => t.setAttribute('aria-selected', i === j));
+  panels.forEach((p, j) => p.classList.toggle('hidden', i !== j));
+});
+
+// Enquiry form (Web3Forms)
+const form = $('enquiryForm');
+function showStatus(text, colour) {
+  $('formStatus').className = 'text-sm ' + colour;
+  $('formStatus').textContent = text;
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  $('submitBtn').disabled = true;
+  showStatus('Sending enquiry...', 'text-slate-300');
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    form.reset();
+    showStatus('Thank you! Your enquiry has been received. Kunal & Vedashree will reach out shortly.', 'text-emerald-400');
+  } catch (err) {
+    showStatus('Your enquiry was not sent. Please email us instead.', 'text-amber-400');
+  } finally {
+    $('submitBtn').disabled = false;
+  }
+});
 </script>
-  </script>
-  
-
 </body>
 </html>
