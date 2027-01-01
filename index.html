@@ -899,30 +899,67 @@
     });
 
     // Contact Enquiry Form handling (no alert(), inline confirmation)
-    <form id="enquiryForm">
+  <form id="enquiryForm">
   <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
   <input type="hidden" name="subject" value="New SutraMetrics Discovery Call Enquiry">
   <input type="hidden" name="from_name" value="SutraMetrics Website">
-  <!-- Honeypot spam trap -->
   <input type="checkbox" name="botcheck" style="display:none;">
-  <!-- Your existing inputs: name, email, company, service, message -->
-  <button type="submit">Send Enquiry &amp; Request Discovery Call</button>
+
+  <label for="fullName">FULL NAME *</label>
+  <input id="fullName" name="name" type="text" placeholder="Your name" required>
+
+  <label for="workEmail">WORK EMAIL *</label>
+  <input id="workEmail" name="email" type="email" placeholder="you@company.com" required>
+
+  <label for="companyName">COMPANY NAME</label>
+  <input id="companyName" name="company" type="text" placeholder="Your company">
+
+  <label for="serviceInterest">SERVICE INTEREST *</label>
+  <select id="serviceInterest" name="service" required>
+    <option value="">Select a service...</option>
+    <option value="BI & Data Analytics">BI &amp; Data Analytics</option>
+    <option value="Zoho CRM & Software">Zoho CRM &amp; Software</option>
+    <option value="Web & Software Dev">Web &amp; Software Dev</option>
+    <option value="Digital Marketing & SEO">Digital Marketing &amp; SEO</option>
+  </select>
+
+  <label for="projectBrief">PROJECT BRIEF *</label>
+  <textarea id="projectBrief" name="message" required></textarea>
+
+  <button id="submitBtn" type="submit">Send Enquiry &amp; Request Discovery Call</button>
+  <div id="formStatus" role="status" aria-live="polite"></div>
 </form>
 
 <script>
   const form = document.getElementById("enquiryForm");
+  const statusEl = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: new FormData(form)
-    });
-    const data = await res.json();
-    if (data.success) {
-      form.reset();
-      // Show your existing green confirmation banner here
-    } else {
-      // Show a fallback error message + direct email link
+    submitBtn.disabled = true;
+    statusEl.textContent = "Sending enquiry...";
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: new FormData(form)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        form.reset();
+        statusEl.textContent =
+          "Thank you! Your enquiry has been received. Kunal & Vedashree will reach out shortly to confirm your 20-minute discovery call.";
+      } else {
+        statusEl.innerHTML =
+          'Could not submit automatically. Please email <a href="mailto:projectsofjoshi@gmail.com">projectsofjoshi@gmail.com</a>.';
+      }
+    } catch {
+      statusEl.innerHTML =
+        'Network error. Please email <a href="mailto:projectsofjoshi@gmail.com">projectsofjoshi@gmail.com</a>.';
+    } finally {
+      submitBtn.disabled = false;
     }
   });
 </script>
